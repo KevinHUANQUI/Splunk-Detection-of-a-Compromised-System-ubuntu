@@ -1,0 +1,45 @@
+This exercise demonstrates how a system can be compromised and how such activity can be detected using Splunk Enterprise.
+In this scenario, a computer belonging to a company employee was targeted by an attacker. The attacker used a system running Kali Linux to attempt access to a Linux server. Initially, multiple failed login attempts were observed, indicating a possible brute-force attack. After several attempts, the attacker successfully authenticated to the system using valid credentials.
+Following the successful login, additional activity was recorded, including the use of administrative privileges (sudo), suggesting potential privilege escalation. These actions indicate that the system was compromised and that the attacker gained a higher level of access.
+
+1. Introduction
+This project demonstrates how a system can be compromised and how such activity can be detected using Splunk Enterprise. In modern organisations, attackers often attempt to gain access to systems through weak authentication mechanisms, making log monitoring an essential part of cybersecurity.
+The aim of this exercise is to simulate a real-world attack scenario and analyse the generated logs to identify suspicious behaviour.
+Objective
+The objective of this project is to:
+•	Simulate an external attack using Kali Linux 
+•	Monitor authentication logs from an Ubuntu server 
+•	Detect failed and successful login attempts 
+•	Identify privilege escalation activity 
+•	Analyse and trace the attacker’s IP address using Splunk
+3. Lab Setup
+The environment used in this project consists of three machines:
+•	Windows machine – hosting Splunk for log analysis 
+•	Ubuntu machine – acting as the target server 
+•	Kali Linux machine – acting as the attacker 
+A Splunk Universal Forwarder was installed on the Ubuntu machine to send authentication logs (/var/log/auth.log) to Splunk on the Windows system.
+
+4. Methodology
+The project was conducted in multiple stages to simulate both normal and malicious behaviour.
+4.1 Normal Activity
+Initially, normal system activity was observed, including background processes such as CRON jobs. This helped establish a baseline for comparison.
+
+4.2 Attack Simulation
+An attacker machine (Kali Linux) attempted to connect to the Ubuntu server using SSH.
+•	Multiple incorrect passwords were entered to simulate a brute-force attack 
+•	These attempts generated “Failed password” logs 
+After several failed attempts:
+•	A successful login was performed using valid credentials 
+•	This generated an “Accepted password” log 
+
+4.3 Privilege Escalation
+Once access was gained, administrative commands were executed:
+•	The attacker used sudo to gain elevated privileges 
+•	This generated additional logs indicating privileged access 
+
+5. Data Collection
+Logs were collected from the Ubuntu server using the forwarder and analysed in Splunk.
+The following events were captured:
+•	Failed login attempts 
+•	Successful login events 
+•	Sudo (privilege escalation) activity 
